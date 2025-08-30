@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gesture Control Platform – Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- UI: professional, minimal, responsive -->
+</head>
+
+<body>
+  <header>
+    <h1>Gesture Control Platform</h1>
+    <p>Professional, privacy-friendly, and fast. Control apps with your hands.</p>
+  </header>
+
+  <div class="wrap">
+    <div class="grid">
+      <!-- Camera / Canvas Panel -->
+      <section class="panel camera" aria-label="camera preview">
+        <span class="badge" id="badge">Idle</span>
+        <video id="video" class="input_video" autoplay playsinline muted></video>
+        <canvas id="canvas" class="output_canvas"></canvas>
+      </section>
+
+      <!-- Status + Controls Panel -->
+      <section class="panel">
+        <div class="status">
+          <div class="row" style="margin-bottom:10px;">
+            <span class="pill" id="perm">Camera: not started</span>
+            <span class="pill" id="det">Hand: waiting</span>
+            <span class="pill" id="gest">Gesture: –</span>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn" id="start">Start camera & gestures</button>
+          <button class="btn secondary" id="reset" disabled>Reset session</button>
+          <label>
+            <span>Open links in a new tab</span>
+            <span class="switch" id="toggleNew"><span class="knob"></span></span>
+          </label>
+          <small style="color:var(--muted)">Tip: Serve over <b>http://localhost</b> or <b>https://</b> so your browser
+            remembers camera permissions.</small>
+        </div>
+      </section>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+      <div class="card">
+        <h4><span class="emoji">✋</span>Copilot</h4>
+      </div>
+      <div class="card">
+        <h4><span class="emoji">✌️</span>ChatGPT</h4>
+      </div>
+      <div class="card">
+        <h4><span class="emoji">✊</span>Google</h4>
+      </div>
+      <div class="card">
+        <h4><span class="emoji">👉</span>YouTube</h4>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts: MediaPipe Hands -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
